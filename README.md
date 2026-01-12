@@ -102,3 +102,184 @@ And join the Nx community:
 - [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
 - [Our Youtube channel](https://www.youtube.com/@nxdevtools)
 - [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+🗂 Secure Task Management System
+
+A production-grade, role-based task management system built using an Nx monorepo, featuring an Angular dashboard and a NestJS backend API with strong emphasis on security, RBAC, and real-world workflows.
+
+✨ Key Features
+🔐 Authentication & Authorization
+
+JWT-based authentication
+
+Role-based access control (Owner / Admin / Viewer)
+
+Backend-enforced permissions (not UI-only)
+
+Viewer users are strictly read-only
+
+Secure DTO validation using whitelist + forbidNonWhitelisted
+
+📋 Task Management
+
+Create, edit, delete tasks (Admin only)
+
+Task lifecycle management:
+
+TODO → IN_PROGRESS → DONE
+
+Optimistic UI updates with rollback on failure
+
+Confirm-delete modal for safety
+
+🎨 UI & UX
+
+Kanban-style task board
+
+Inline editing and status transitions
+
+Toast notifications for success & errors
+
+Loading, saving, and error states handled gracefully
+
+🏗 Monorepo Architecture
+apps/
+├── api/                # NestJS backend API
+└── src/                # Angular frontend app
+
+app/
+├── core/
+│   ├── auth/           # Authentication & RBAC services
+│   ├── tasks/          # Task API service
+│   └── ui/toast/       # Toast notification system
+└── features/
+    ├── auth/           # Login & register UI
+    └── tasks/          # Task board feature
+
+
+The project structure mirrors real-world enterprise applications with clear separation of concerns.
+
+🧱 Technology Stack
+Frontend
+
+Angular (standalone components)
+
+TailwindCSS
+
+RxJS
+
+Nx workspace
+
+esbuild
+
+Backend
+
+NestJS
+
+TypeORM
+
+SQLite (development)
+
+JWT authentication
+
+class-validator / class-transformer
+
+🔑 Roles & Permissions
+Role	Permissions
+Owner	Full access
+Admin	Create / Edit / Move / Delete tasks
+Viewer	Read-only access
+
+RBAC is enforced server-side and mirrored in the UI.
+
+🔄 Task Lifecycle
+TODO → IN_PROGRESS → DONE
+        ↑           ↓
+        └───────────┘
+
+
+All transitions are handled via PATCH APIs and validated by the backend.
+
+🚀 Getting Started
+1️⃣ Install dependencies
+npm install
+
+2️⃣ Start the backend API
+npx nx serve api
+
+
+API runs at:
+
+http://localhost:3000/api
+
+3️⃣ Start the frontend dashboard
+npx nx serve
+
+
+Dashboard runs at:
+
+http://localhost:4200
+
+👤 Test Accounts
+Admin
+Email: admin@example.com
+Password: Password123!
+
+Register Viewer (Dev mode)
+
+Use the Register Viewer section on the login screen to create a new read-only user for testing RBAC behavior.
+
+🧪 Error Handling & Validation
+
+Invalid payloads rejected at DTO level
+
+Unknown properties rejected (forbidNonWhitelisted)
+
+Graceful UI error messages with toast notifications
+
+Optimistic UI updates with rollback on API failure
+
+🧠 Engineering Highlights
+
+Secure-by-default API design
+
+Real RBAC (not cosmetic)
+
+Clean service boundaries
+
+No business logic in templates
+
+Production-style async handling
+
+Nx monorepo best practices
+
+📌 Project Status
+
+✅ Feature complete
+✅ Polished
+✅ Production-grade patterns
+✅ Ready for evaluation / interview review
+
+🔗 Nx Tooling
+
+Explore the workspace graph:
+
+npx nx graph
+
+
+Useful links:
+
+https://nx.dev
+
+https://nx.dev/ci
+
+https://nx.dev/concepts/inferred-tasks
+
+🏁 Final Notes
+
+This project prioritizes correctness, security, and clarity over shortcuts and is designed to reflect how modern full-stack systems are built and reviewed in professional environments.
+
